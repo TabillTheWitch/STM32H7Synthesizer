@@ -1,6 +1,6 @@
 #pragma once
-#include "SharedMsgBufferStorage.hpp"
-#include "MsgEventDispatcher.hpp"
+#include "Infrastructure/SharedMemory/SharedMsgBufferStorage.hpp"
+#include "Application/Event/MsgEventDispatcher.hpp"
 
 namespace Infrastructure::Event
 {

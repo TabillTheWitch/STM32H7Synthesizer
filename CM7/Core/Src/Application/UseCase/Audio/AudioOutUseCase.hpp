@@ -1,12 +1,12 @@
 #pragma once
-#include "WaveOutputService.hpp"
-#include "IAudioBufferAccess.hpp"
+#include "Domain/Service/WaveOutputService.hpp"
+#include "Application/Ports/Gateway/IAudioBufferAccess.hpp"
 #include <span>
-
-using namespace Domain;
 
 namespace Application::UseCase::Audio
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// 生成したオーディオ波形をオーディオバッファに書き込むユースケースクラス
 	// HOW:
@@ -15,14 +15,14 @@ namespace Application::UseCase::Audio
 	// 処理負荷が高いため割り込みコンテキストで実行しては行けない
 	// ORDER:
 	// 事前にm_AudioBufferAccessの初期化が完了している必要がある
-	template<AudioBufferAccessConcept AudioBufferAccess>
+	template<GateWay::AudioBufferAccessConcept AudioBufferAccess>
 	class AudioOutUseCase
 	{
 	public:
-		AudioOutUseCase(Service::WaveOutputService& service,AudioBufferAccess& access);
+		AudioOutUseCase(Domain::Service::WaveOutputService& service,AudioBufferAccess& access);
 		void execute();
 	private:
-		Service::WaveOutputService& m_WaveOutputService;
+		Domain::Service::WaveOutputService& m_WaveOutputService;
 		AudioBufferAccess& m_AudioBufferAccess;
 		//uint16_t test;
 	};

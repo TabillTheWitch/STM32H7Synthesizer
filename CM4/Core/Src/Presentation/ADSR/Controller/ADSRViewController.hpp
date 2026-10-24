@@ -1,14 +1,16 @@
 #pragma once
-#include "ADSRParamDTO.hpp"
-#include "ADSRUpdateTag.hpp"
-#include "ADSRPresenter.hpp"
-#include "ADSRUISpecDTO.hpp"
-#include "E_EditMode.hpp"
-#include "UpdateADSRUseCase.hpp"
+#include "Domain/ADSR/ADSRParamDTO.hpp"
+#include "Application/UseCase/UpdateParameter/ADSR/ADSRUpdateTag.hpp"
+#include "Presentation/ADSR/Presenter/ADSRPresenter.hpp"
+#include "Presentation/ADSR/DTO/ADSRUISpecDTO.hpp"
+#include "Presentation/Common/E_EditMode.hpp"
+#include "Application/UseCase/UpdateParameter/ADSR/UpdateADSRUseCase.hpp"
 
-namespace ADSRTag = Application::UseCase::UpdateParameter::ADSR;
 namespace Presentation::ADSR::Controller
 {
+	namespace GateWay = Application::Ports::GateWay;
+	namespace ADSRTag = Application::UseCase::UpdateParameter::ADSR;
+
 	// PURPOSE:
 	// ボタン押下後にADSR画面更新とADSRパラメータ更新の実行を制御するクラス
 	// HOW:
@@ -17,9 +19,9 @@ namespace Presentation::ADSR::Controller
 	// ハンドラ関数実行前にsetSpecでADSRパラメータのスペック情報をセットしている必要がある
 	// SCOPE:
 	// ADSR画面更新とADSRパラメータ更新を実行するかの判断のみで実際の更新処理はこのクラスでは実行しない
-	template<ADSRStorageAccessConcept StorageAccess,
-				 MsgEventSenderConcept MsgSender,
-				 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+			 GateWay::MsgEventSenderConcept MsgSender,
+			 GateWay::DisplayDriverConcept DisplayDriver>
 	class ADSRViewController
 	{
 		using Presenter = Presentation::ADSR::Presenter::ADSRPresenter<DisplayDriver>;

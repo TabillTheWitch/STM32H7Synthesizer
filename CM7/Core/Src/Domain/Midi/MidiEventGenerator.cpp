@@ -1,4 +1,4 @@
-#include "MidiEventGenerator.hpp"
+#include "Domain/Midi/MidiEventGenerator.hpp"
 namespace Domain::Midi
 {
 	MidiEventGenerator::MidiEventGenerator()

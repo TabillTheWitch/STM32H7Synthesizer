@@ -1,8 +1,6 @@
 #pragma once
-#include "ADSRParamPod.hpp"
-#include "EnvelopeStatePod.hpp"
-
-using namespace Domain::ADSR;
+#include "Domain/ADSR/ADSRParamPod.hpp"
+#include "Domain/Envelope/EnvelopeStatePod.hpp"
 
 namespace Domain::Envelope
 {
@@ -16,7 +14,7 @@ namespace Domain::Envelope
 		EnvelopeStateMachine();
 		void noteOff(EnvelopeStatePod& envelope);
 		void reset(EnvelopeStatePod& envelope,E_EnvelopeState state);
-		void update(EnvelopeStatePod& envelope,const ADSRParamPod& adsr, float dt);
+		void update(EnvelopeStatePod& envelope,const Domain::ADSR::ADSRParamPod& adsr, float dt);
 	private:
 		bool isReleased(EnvelopeStatePod& envelope) const;
 		bool isRelease(EnvelopeStatePod& envelope) const;

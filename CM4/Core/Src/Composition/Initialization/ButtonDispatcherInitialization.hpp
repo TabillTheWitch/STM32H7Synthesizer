@@ -1,6 +1,6 @@
 #pragma once
-#include "Delegate.hpp"
-#include "CompositionRoot.hpp"
+#include "Core/Delegate.hpp"
+#include "Composition/CompositionRoot.hpp"
 
 using namespace Presentation;
 

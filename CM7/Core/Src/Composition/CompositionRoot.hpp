@@ -1,11 +1,10 @@
 #pragma once
-#include "I2SDmaBufferStorage.hpp"
-#include "InputMidiSignalUseCase.hpp"
-#include "MidiEventGeneratUseCase.hpp"
-#include "AudioOutUseCase.hpp"
-
-#include "MsgEventReceiver.hpp"
-#include "MsgEventDispatcher.hpp"
+#include "Infrastructure/I2S/I2SDmaBufferStorage.hpp"
+#include "Application/UseCase/Midi/InputMidiSignalUseCase.hpp"
+#include "Application/UseCase/Midi/MidiEventGeneratUseCase.hpp"
+#include "Application/UseCase/Audio/AudioOutUseCase.hpp"
+#include "Infrastructure/Event/MsgEventReceiver.hpp"
+#include "Application/Event/MsgEventDispatcher.hpp"
 
 namespace Composition
 {

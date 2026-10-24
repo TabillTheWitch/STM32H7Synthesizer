@@ -1,19 +1,19 @@
-#include "ADSRGateWayTag.hpp"
+#include "Application/Ports/Gateway/Tags/ADSRGateWayTag.hpp"
 
 namespace Application::UseCase::UpdateParameter
 {
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	UpdateADSRUseCase<Storage>::UpdateADSRUseCase(Storage& storage,Domain::Service::UpdateADSRParameterService& updateService)
 	:m_adsrStorage(storage),m_updateService(updateService){}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSR()
 	{
 		m_adsrStorage.load(m_adsr);
 		m_updateService.execute(m_adsr);
 	}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSRAttack()
 	{
 		float data = 0;
@@ -23,7 +23,7 @@ namespace Application::UseCase::UpdateParameter
 		m_updateService.execute(tag,m_adsr.attack());
 	}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSRDecay()
 	{
 		float data = 0;
@@ -33,7 +33,7 @@ namespace Application::UseCase::UpdateParameter
 		m_updateService.execute(tag,m_adsr.decay());
 	}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSRSustain()
 	{
 		float data = 0;
@@ -43,7 +43,7 @@ namespace Application::UseCase::UpdateParameter
 		m_updateService.execute(tag,m_adsr.sustain());
 	}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSRSustainReset()
 	{
 		float data = 0;
@@ -53,7 +53,7 @@ namespace Application::UseCase::UpdateParameter
 		m_updateService.execute(tag,m_adsr.sustainReset());
 	}
 
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void UpdateADSRUseCase<Storage>::onMsgUpdateADSRRelease()
 	{
 		float data = 0;

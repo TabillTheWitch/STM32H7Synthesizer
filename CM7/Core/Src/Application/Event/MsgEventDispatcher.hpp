@@ -1,6 +1,6 @@
 #pragma once
-#include "Delegate.hpp"
-#include "MsgEventId.hpp"
+#include "Core/Delegate.hpp"
+#include "Domain/Event/MsgEventId.hpp"
 #include <array>
 
 namespace Application::Event

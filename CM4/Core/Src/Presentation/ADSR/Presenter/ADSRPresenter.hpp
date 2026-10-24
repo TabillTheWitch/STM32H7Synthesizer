@@ -1,11 +1,14 @@
 #pragma once
-#include "IOutPortPresenter.hpp"
-#include "ADSRParamDTO.hpp"
-#include "ADSRUIDTO.hpp"
-#include "ADSRView.hpp"
+#include "Application/Ports/OutPort/IOutPortPresenter.hpp"
+#include "Domain/ADSR/ADSRParamDTO.hpp"
+#include "Presentation/ADSR/DTO/ADSRUIDTO.hpp"
+#include "Presentation/ADSR/View/ADSRView.hpp"
 
 namespace Presentation::ADSR::Presenter
 {
+	namespace GateWay = Application::Ports::GateWay;
+	namespace OutPort = Application::Ports::OutPort;
+
 	// PURPOSE:
 	// ADSRパラメータとカーソル位置情報をビューへ渡すクラス
 	// HOW:
@@ -13,9 +16,9 @@ namespace Presentation::ADSR::Presenter
 	// コントローラーからビューへカーソル位置情報を渡すために使用される
 	// SCOPE:
 	// データをUIコントローラー用のDTOに変換して渡す以外のことはしない
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	class ADSRPresenter:
-			public IOutPortPresenter<ADSRPresenter<DisplayDriver>,Domain::ADSR::ADSRParamDTO>
+			public OutPort::IOutPortPresenter<ADSRPresenter<DisplayDriver>,Domain::ADSR::ADSRParamDTO>
 	{
 		using ADSRView = Presentation::ADSR::View::ADSRView<DisplayDriver>;
 	public:

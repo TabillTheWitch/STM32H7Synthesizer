@@ -21,7 +21,7 @@
 #include "cmsis_os.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "CompositionRoot.hpp"
+#include "Composition/CompositionRoot.hpp"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

@@ -1,10 +1,10 @@
 
-#include "CountDigit.hpp"
-#include "ViewLayout.hpp"
+#include "Core/CountDigit.hpp"
+#include "Presentation/Common/ViewLayout.hpp"
 
 namespace Presentation::ADSR::Presenter
 {
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRPresenter<DisplayDriver>::presentOutPortImpl(const Domain::ADSR::ADSRParamDTO& dto)
 	{
 		DTO::ADSRUIDTO uidto
@@ -19,7 +19,7 @@ namespace Presentation::ADSR::Presenter
 		m_view.updateParam(uidto);
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRPresenter<DisplayDriver>::presentCursor(uint8_t cursorCol,uint8_t cursorRow)
 	{
 		m_view.updateCursor(cursorCol,cursorRow);

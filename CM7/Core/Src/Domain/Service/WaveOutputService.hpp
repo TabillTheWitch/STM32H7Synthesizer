@@ -1,14 +1,16 @@
 #pragma once
-#include "BandLimitedWaveTables.hpp"
-#include "WaveTable.hpp"
-#include "ADSRParamPod.hpp"
-#include "NoteStatePool.hpp"
+#include "Domain/WaveTable/BandLimitedWaveTables.hpp"
+#include "Domain/WaveTable/WaveTable.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
+#include "Domain/Pool/NoteStatePool.hpp"
 
-using namespace Domain::Pool;
-using namespace Domain::WaveTable;
-using namespace Domain::ADSR;
 namespace Domain::Service
 {
+	namespace Pool 		= Domain::Pool;
+	namespace WaveTable = Domain::WaveTable;
+	namespace ADSR		= Domain::ADSR;
+	namespace Config	= Domain::Config;
+
 	// PURPOSE:
 	// 波形データを1サンプル出力するサービスクラス
 	// WAY:
@@ -16,12 +18,12 @@ namespace Domain::Service
 	class WaveOutputService
 	{
 	public:
-		WaveOutputService(NoteStatePool& notepool, BandLimitedWaveTables& waveTable, ADSRParamPod& adsr);
+		WaveOutputService(Pool::NoteStatePool& notepool, WaveTable::BandLimitedWaveTables& waveTable, ADSR::ADSRParamPod& adsr);
 		float execute();
 	private:
-		NoteStatePool& m_notePool;
-		BandLimitedWaveTables& m_waveTable;
-		ADSRParamPod& m_adsr;
+		Pool::NoteStatePool& m_notePool;
+		WaveTable::BandLimitedWaveTables& m_waveTable;
+		ADSR::ADSRParamPod& m_adsr;
 		uint8_t isADSRUpdateCounter;
 		float m_gain;
 	};

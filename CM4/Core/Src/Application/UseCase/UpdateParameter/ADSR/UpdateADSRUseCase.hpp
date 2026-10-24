@@ -1,13 +1,15 @@
 #pragma once
-#include "IADSRStorageAccess.hpp"
-#include "IOutPortPresenter.hpp"
-#include "IMsgEventSender.hpp"
-#include "ADSRParamDTO.hpp"
-#include "ADSRParam.hpp"
-#include "ADSRUpdateTag.hpp"
+#include "Application/Ports/Gateway/IADSRStorageAccess.hpp"
+#include "Application/Ports/OutPort/IOutPortPresenter.hpp"
+#include "Application/Ports/Gateway/IMsgEventSender.hpp"
+#include "Domain/ADSR/ADSRParamDTO.hpp"
+#include "Domain/ADSR/ADSRParam.hpp"
+#include "Application/UseCase/UpdateParameter/ADSR/ADSRUpdateTag.hpp"
 
 namespace Application::UseCase::UpdateParameter::ADSR
 {
+	namespace GateWay = Application::Ports::GateWay;
+	namespace OutPort = Application::Ports::OutPort;
 	// PURPOSE:
 	//　ADSRパラメータのアップデートを実行するユースケースクラス
 	// 実行するユースケース処理は以下の3つ
@@ -16,9 +18,9 @@ namespace Application::UseCase::UpdateParameter::ADSR
 	// 3.更新したADSRパラメータをプレゼンテーション層へ渡す処理
 	// SCOPE:
 	// スペック情報の更新は実行しない
-	template<ADSRStorageAccessConcept StorageAccess,
-			 OutPortPresenterConcept<Domain::ADSR::ADSRParamDTO> Presenter,
-			 MsgEventSenderConcept MsgSender>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+			 OutPort::OutPortPresenterConcept<Domain::ADSR::ADSRParamDTO> Presenter,
+			 GateWay::MsgEventSenderConcept MsgSender>
 	class UpdateADSRUseCase
 	{
 	public:

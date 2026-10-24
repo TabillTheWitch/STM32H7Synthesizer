@@ -1,14 +1,16 @@
 #pragma once
 #include <stdint.h>
 #include <variant>
-#include "NoteStatePool.hpp"
-#include "BandLimitedWaveTables.hpp"
-#include "MidiEventTypes.hpp"
-
-using namespace Domain;
+#include "Domain/Pool/NoteStatePool.hpp"
+#include "Domain/WaveTable/BandLimitedWaveTables.hpp"
+#include "Domain/Midi/MidiEventTypes.hpp"
 
 namespace Application::UseCase::Midi
 {
+	namespace Pool 		= Domain::Pool;
+	namespace WaveTable = Domain::WaveTable;
+	namespace Midi 		= Domain::Midi;
+
 	// PURPOSE:
 	// Midiイベントの種類に応じて対応する関数をディスパッチするクラス
 	// WAY:
@@ -20,12 +22,12 @@ namespace Application::UseCase::Midi
 	{
 	public:
 		MidiEventDispatchUseCase(Pool::NoteStatePool& pool, WaveTable::BandLimitedWaveTables& wavetable);
-		void execute(EventData & eventData);
+		void execute(Midi::EventData & eventData);
 	private:
 		Pool::NoteStatePool& m_NoteStatePool;
 		WaveTable::BandLimitedWaveTables& m_WaveTable;
-		void on_setEventNoteOn(NoteOnEventPod& eventData);
-		void on_setEventNoteOff(NoteOffEventPod& eventData);
+		void on_setEventNoteOn(Midi::NoteOnEventPod& eventData);
+		void on_setEventNoteOff(Midi::NoteOffEventPod& eventData);
 
 	};
 }

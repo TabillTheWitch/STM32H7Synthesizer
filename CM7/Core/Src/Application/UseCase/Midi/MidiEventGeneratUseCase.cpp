@@ -1,11 +1,11 @@
-#include "MidiEventGeneratUseCase.hpp"
+#include "Application/UseCase/Midi/MidiEventGeneratUseCase.hpp"
 #include <stdint.h>
 
 namespace Application::UseCase::Midi
 {
 	MidiEventGeneratUseCase::MidiEventGeneratUseCase(
-						Core::RingBuffer<uint8_t,MidiInputRingBufferSize>& buf,
-						MidiEventGenerator& generator,
+						Core::RingBuffer<uint8_t,Application::Config::MidiInputRingBufferSize>& buf,
+						Midi::MidiEventGenerator& generator,
 						MidiEventDispatchUseCase& dispatcher
 						):m_ringBuf(buf),m_midiEventGenerator(generator),m_midiEventDispatchUseCase(dispatcher){}
 
@@ -18,7 +18,7 @@ namespace Application::UseCase::Midi
 			m_midiEventGenerator.inputData(midiSignal);
 			if (m_midiEventGenerator.isGeneratcomp())
 			{
-				EventData eventData;
+				Midi::EventData eventData;
 				eventData = m_midiEventGenerator.createEventGenerat();
 				m_midiEventDispatchUseCase.execute(eventData);
 			}

@@ -1,5 +1,5 @@
 #pragma once
-#include"IGenerator.hpp"
+#include"Domain/Midi/GeneratorImpl/IGenerator.hpp"
 #include <stdint.h>
 
 namespace Domain::Midi::GeneratorImpl

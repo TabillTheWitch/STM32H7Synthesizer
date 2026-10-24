@@ -2,12 +2,12 @@
 #include <stdint.h>
 #include <variant>
 #include <string>
-#include "NoteOnEventPod.hpp"
-#include "NoteOffEventPod.hpp"
+#include "Domain/Midi/NoteOnEventPod.hpp"
+#include "Domain/Midi/NoteOffEventPod.hpp"
 
 namespace Domain::Midi
 {
-	typedef std::string ErrResult;
+	using ErrResult = std::string;
 	// PURPOSE:
 	// Midiイベントジェネレータから生成されるデータの型エイリアス
 	using EventData = std::variant<std::monostate,NoteOnEventPod, NoteOffEventPod, ErrResult>;

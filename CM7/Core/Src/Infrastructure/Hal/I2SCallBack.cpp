@@ -1,5 +1,5 @@
 #include "stm32h7xx_hal.h"
-#include "CompositionRoot.hpp"
+#include "Composition/CompositionRoot.hpp"
 
 extern "C"
 {

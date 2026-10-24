@@ -1,11 +1,11 @@
 #include <string>
-#include "ToString.h"
-#include "CountDigit.hpp"
+#include "Presentation/Utility/ToString.h"
+#include "Core/CountDigit.hpp"
 
 namespace Presentation::ADSR::View
 {
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	ADSRView<DisplayDriver>::ADSRView(DisplayDriver& displayDriverIF,
 			const ADSRLayout::ADSRLayoutPos& layoutpos,
 			const ADSRLayout::ADSRLayoutLabel& layoutlabel)
@@ -21,7 +21,7 @@ namespace Presentation::ADSR::View
 		Clear();
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::drawImpl()
 	{
 		Clear();
@@ -29,14 +29,14 @@ namespace Presentation::ADSR::View
 		drawCursor();
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::updateParam(Presentation::ADSR::DTO::ADSRUIDTO & dto)
 	{
 		m_viewData = dto;
 		drawImpl();
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::updateCursor(uint8_t col,uint8_t row)
 	{
 		m_CursorColPos = col;
@@ -44,7 +44,7 @@ namespace Presentation::ADSR::View
 		drawImpl();
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::drawText()
 	{
 		std::string titleStr = Utility::toString(m_layoutLabel.adsrTitleLabel);
@@ -76,7 +76,7 @@ namespace Presentation::ADSR::View
 
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::drawCursor()
 	{
 		if (m_CursorRowPos == 0) return;
@@ -92,7 +92,7 @@ namespace Presentation::ADSR::View
 		(cursorColStr.c_str(), curssorColPosX, m_layoutPos.cursor.CursorColPosY);
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	uint16_t ADSRView<DisplayDriver>::getEditValue()
 	{
 		if(m_CursorRowPos == ADSRLayout::attackRowNo) return m_viewData.attackTime;
@@ -104,7 +104,7 @@ namespace Presentation::ADSR::View
 		return 0;
 	}
 
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRView<DisplayDriver>::Clear()
 	{
 		m_DisplayDriverIF.clearImpl();

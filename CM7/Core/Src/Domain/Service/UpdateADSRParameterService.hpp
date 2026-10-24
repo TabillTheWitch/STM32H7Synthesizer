@@ -1,12 +1,12 @@
 #pragma once
-#include "ADSRParamPod.hpp"
-#include "ADSRParam.hpp"
-#include "ADSRGateWayTag.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
+#include "Domain/ADSR/ADSRParam.hpp"
+#include "Application/Ports/Gateway/Tags/ADSRGateWayTag.hpp"
 
-using namespace Domain::ADSR;
-using namespace::Application::Ports::GateWay;
 namespace Domain::Service
 {
+	namespace GateWay = Application::Ports::GateWay;
+	namespace ADSR	  = Domain::ADSR;
 	// PURPOSE:
 	// エンベロープ状態遷移で使用するADSRパラメータを更新するサービスクラス
 	// WAY:
@@ -14,14 +14,14 @@ namespace Domain::Service
 	class UpdateADSRParameterService
 	{
 	public:
-		UpdateADSRParameterService(ADSRParamPod& adsr);
-		void execute(const ADSRParam& adsr);
-		void execute(Tags::ADSRAttack,const float data);
-		void execute(Tags::ADSRDecay,const float data);
-		void execute(Tags::ADSRSustain,const float data);
-		void execute(Tags::ADSRSustainReset,const float data);
-		void execute(Tags::ADSRRelease,const float data);
+		UpdateADSRParameterService(ADSR::ADSRParamPod& adsr);
+		void execute(const ADSR::ADSRParam& adsr);
+		void execute(GateWay::Tags::ADSRAttack,const float data);
+		void execute(GateWay::Tags::ADSRDecay,const float data);
+		void execute(GateWay::Tags::ADSRSustain,const float data);
+		void execute(GateWay::Tags::ADSRSustainReset,const float data);
+		void execute(GateWay::Tags::ADSRRelease,const float data);
 	private:
-		ADSRParamPod& m_adsr;
+		ADSR::ADSRParamPod& m_adsr;
 	};
 }

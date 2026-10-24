@@ -1,12 +1,14 @@
 #pragma once
-#include "ITimerService.hpp"
-#include "Delegate.hpp"
+#include "Application/Ports/Gateway/ITimerService.hpp"
+#include "Core/Delegate.hpp"
 #include "FreeRTOS.h"
 #include "task.h"
 #include "timers.h"
 
 namespace infrastructure
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// クラス関数をタイマーイベントとして登録し実行するクラス
 	// HOW:
@@ -15,7 +17,7 @@ namespace infrastructure
 	// CONSTRAINT:
 	// 負荷の高い関数をタイマーハンドラとして登録してはいけない
 	// (タイムアウトが発生し処理が停止するため）
-	class TimerService :public ITimerService<TimerService>
+	class TimerService :public GateWay::ITimerService<TimerService>
 	{
     public:
         using callbackFunc = Core::Delegate<void>;

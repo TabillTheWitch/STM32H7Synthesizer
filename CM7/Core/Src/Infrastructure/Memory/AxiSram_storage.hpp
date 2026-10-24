@@ -1,5 +1,5 @@
 #pragma once
-#include "DmaConfig.hpp"
+#include "Infrastructure/Config/DmaConfig.hpp"
 #include <stdint.h>
 
 using namespace Infrastructure::Config;

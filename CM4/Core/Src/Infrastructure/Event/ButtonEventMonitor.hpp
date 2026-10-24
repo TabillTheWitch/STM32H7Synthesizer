@@ -1,6 +1,6 @@
 #pragma once
-#include "StaticQueue.hpp"
-#include "ButtonEventDispatcher.hpp"
+#include "Core/StaticQueue.hpp"
+#include "Application/Event/ButtonEventDispatcher.hpp"
 
 namespace Infrastructure::Event
 {

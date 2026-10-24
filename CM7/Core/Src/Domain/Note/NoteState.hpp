@@ -1,16 +1,17 @@
 #pragma once
-#include "EnvelopeStateMachine.hpp"
-#include "ADSRParamPod.hpp"
-#include "NoteStatePod.hpp"
-#include "NoteOnEventPod.hpp"
-#include "TableIndexCache.hpp"
-
-using namespace Domain::ADSR;
-using namespace Domain::Envelope;
-using namespace Domain::Midi;
+#include "Domain/Envelope/EnvelopeStateMachine.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
+#include "Domain/Note/NoteStatePod.hpp"
+#include "Domain/Midi/NoteOnEventPod.hpp"
+#include "Domain/WaveTable/TableIndexCache.hpp"
 
 namespace Domain::Note
 {
+	namespace ADSR 		= Domain::ADSR;
+	namespace Envelope 	= Domain::Envelope;
+	namespace Midi 		= Domain::Midi;
+	namespace WaveTable = Domain::WaveTable;
+
 	// PURPOSE:
 	// Note状態を管理するクラス
 	// WAY:
@@ -26,8 +27,8 @@ namespace Domain::Note
 		NoteState(NoteStatePod& notestate);
 		bool isReleased() const;
 		bool isRelease() const;
-		void initialize(const NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx);
-		void update(const ADSRParamPod& adsr, float dt);
+		void initialize(const Midi::NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx);
+		void update(const ADSR::ADSRParamPod& adsr, float dt);
 		void noteoff();
 		void advancePhase(float phaseDelta);
 
@@ -41,6 +42,6 @@ namespace Domain::Note
 
 	private:
 		NoteStatePod* m_noteState;
-		EnvelopeStateMachine m_envelopeStateMachine;
+		Envelope::EnvelopeStateMachine m_envelopeStateMachine;
 	};
 }

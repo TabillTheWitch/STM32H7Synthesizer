@@ -1,17 +1,19 @@
 #pragma once
-#include "IADSRStorageAccess.hpp"
-#include "ADSRParam.hpp"
-#include "UpdateADSRParameterService.hpp"
+#include "Application/Ports/Gateway/IADSRStorageAccess.hpp"
+#include "Domain/ADSR/ADSRParam.hpp"
+#include "Domain/Service/UpdateADSRParameterService.hpp"
 
 namespace Application::UseCase::UpdateParameter
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// ストレージのADSRパラメータ更新結果をDSP用ADSRパラメータに反映するユースケースクラス
 	// HOW:
 	// ストレージ更新後にMsgEventDispatcherからonMsgUpdateADSR等が呼ばれる
 	// ORDER:
 	// ストレージは事前に初期化されている必要がある
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	class UpdateADSRUseCase
 	{
 	public:

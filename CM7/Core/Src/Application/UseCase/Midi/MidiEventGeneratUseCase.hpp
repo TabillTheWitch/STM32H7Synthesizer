@@ -1,14 +1,12 @@
 #pragma once
-#include "MidiEventGenerator.hpp"
-#include "MidiEventDispatchUseCase.hpp"
-#include "RingBuffer.hpp"
-#include "MidiIOConfig.hpp"
-
-using namespace Application::Config;
-using namespace Domain::Midi;
+#include "Domain/Midi/MidiEventGenerator.hpp"
+#include "Application/UseCase/Midi/MidiEventDispatchUseCase.hpp"
+#include "Core/RingBuffer.hpp"
+#include "Application/Config/MidiIOConfig.hpp"
 
 namespace Application::UseCase::Midi
 {
+	namespace Midi = Domain::Midi;
 	// PURPOSE:
 	// Midi信号を解析しMidiイベントを生成するユースケースクラス
 	// HOW:
@@ -22,13 +20,13 @@ namespace Application::UseCase::Midi
 	public:
 		MidiEventGeneratUseCase() = delete;
 		MidiEventGeneratUseCase(
-				Core::RingBuffer<uint8_t,MidiInputRingBufferSize>& buf,
-				MidiEventGenerator& generator,
+				Core::RingBuffer<uint8_t,Application::Config::MidiInputRingBufferSize>& buf,
+				Midi::MidiEventGenerator& generator,
 				MidiEventDispatchUseCase& dispatcher);
 		void execute();
 	private:
-		Core::RingBuffer<uint8_t,MidiInputRingBufferSize>& m_ringBuf;
-		MidiEventGenerator& m_midiEventGenerator;
+		Core::RingBuffer<uint8_t,Application::Config::MidiInputRingBufferSize>& m_ringBuf;
+		Midi::MidiEventGenerator& m_midiEventGenerator;
 		MidiEventDispatchUseCase& m_midiEventDispatchUseCase;
 	};
 }

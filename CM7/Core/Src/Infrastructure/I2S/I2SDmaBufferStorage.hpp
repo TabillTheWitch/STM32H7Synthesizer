@@ -1,15 +1,15 @@
 #pragma once
 #include "stm32h7xx_hal.h"
-#include "IAudioBufferAccess.hpp"
-#include "I2SBufferMemoryAccessor.hpp"
+#include "Application/Ports/Gateway/IAudioBufferAccess.hpp"
+#include "Infrastructure/I2S/I2SBufferMemoryAccessor.hpp"
 #include <span>
 #include <stdint.h>
-#include "DmaConfig.hpp"
-
-using namespace Infrastructure::Config;
+#include "Infrastructure/Config/DmaConfig.hpp"
 
 namespace Infrastructure::I2S
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// AxiSramに配置されるI2Sバッファの書き込み位置を取得するクラス
 	// WAY:
@@ -19,7 +19,7 @@ namespace Infrastructure::I2S
 	// I2Sの転送完了時のコールバック関数にて以下の関数が呼ばれ書き込み開始位置が更新される
 	// onHalfTransfer,onFullTransfer
 	// 書き込み完了時にはcommitFrameImpl関数を実行しDCacheをクリーンする必要がある
-	class I2SDmaBufferStorage:public IAudioBufferAccess<I2SDmaBufferStorage>
+	class I2SDmaBufferStorage:public GateWay::IAudioBufferAccess<I2SDmaBufferStorage>
 	{
 	public:
 		I2SDmaBufferStorage(I2S_HandleTypeDef* hsai_tx,I2SBufferMemoryAccessor& accessor);

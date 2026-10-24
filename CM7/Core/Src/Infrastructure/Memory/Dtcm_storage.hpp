@@ -1,8 +1,8 @@
 #pragma once
-#include "NoteStatePoolConfig.hpp"
-#include "NoteStatePod.hpp"
-#include "WaveTableConfig.hpp"
-#include "ADSRParamPod.hpp"
+#include "Domain/Config/NoteStatePoolConfig.hpp"
+#include "Domain/Note/NoteStatePod.hpp"
+#include "Domain/Config/WaveTableConfig.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
 #include <array>
 
 namespace Infrastructure::Memory

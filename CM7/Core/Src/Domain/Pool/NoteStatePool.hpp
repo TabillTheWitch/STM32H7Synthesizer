@@ -1,17 +1,19 @@
 #pragma once
 #include <span>
-#include "NoteState.hpp"
-#include "NoteOnEventPod.hpp"
-#include "NoteOffEventPod.hpp"
-#include "ADSRParamPod.hpp"
-#include "NoteStatePoolConfig.hpp"
-
-using namespace Domain::Note;
-using namespace Domain::Midi;
-using namespace Domain::ADSR;
+#include "Domain/Note/NoteState.hpp"
+#include "Domain/Midi/NoteOnEventPod.hpp"
+#include "Domain/Midi/NoteOffEventPod.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
+#include "Domain/Config/NoteStatePoolConfig.hpp"
 
 namespace Domain::Pool
 {
+	namespace Note 		= Domain::Note;
+	namespace Midi 		= Domain::Midi;
+	namespace ADSR 		= Domain::ADSR;
+	namespace WaveTable = Domain::WaveTable;
+	namespace Config	= Domain::Config;
+
 	// PURPOSE:
 	// 最大発音数分のNote状態を集約するクラス
 	// WAY:
@@ -24,10 +26,10 @@ namespace Domain::Pool
 	{
 	public:
 		NoteStatePool() = delete;
-		NoteStatePool(std::span<bool, Config::MAX_POLY> noteIsActive,std::span<NoteStatePod, Config::MAX_POLY> notepod);
-		void createNoteState(NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx);
-		void update(const ADSRParamPod& adsr, float dt);
-		void noteoff(NoteOffEventPod noteoff);
+		NoteStatePool(std::span<bool, Config::MAX_POLY> noteIsActive,std::span<Note::NoteStatePod, Config::MAX_POLY> notepod);
+		void createNoteState(Midi::NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx);
+		void update(const ADSR::ADSRParamPod& adsr, float dt);
+		void noteoff(Midi::NoteOffEventPod noteoff);
 		void advancePhaseByItNo(uint16_t no,float phaseDelta);
 
 
@@ -44,7 +46,7 @@ namespace Domain::Pool
 		struct Slot
 		{
 			bool*     active;
-			NoteState note;
+			Note::NoteState note;
 		};
 		std::array<Slot, Config::MAX_POLY> m_slots;
 	};

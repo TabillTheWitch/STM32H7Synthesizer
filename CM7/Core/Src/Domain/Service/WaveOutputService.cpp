@@ -1,9 +1,9 @@
 #include "WaveOutputService.hpp"
-#include "DSPMath.hpp"
+#include "Core/DSPMath.hpp"
 
 namespace Domain::Service
 {
-	WaveOutputService::WaveOutputService(NoteStatePool& notepool, BandLimitedWaveTables& waveTable, ADSRParamPod& adsr)
+	WaveOutputService::WaveOutputService(Pool::NoteStatePool& notepool, WaveTable::BandLimitedWaveTables& waveTable, ADSR::ADSRParamPod& adsr)
 					:m_notePool(notepool), m_waveTable(waveTable), m_adsr(adsr)
 	{
 		isADSRUpdateCounter = 1;
@@ -17,9 +17,9 @@ namespace Domain::Service
 		float totalEnvLevel = 0.f;
 
 		// エンベロープの更新
-		if (isADSRUpdateCounter == ADSRUpdateCycle)
+		if (isADSRUpdateCounter == Config::ADSRUpdateCycle)
 		{
-			m_notePool.update(m_adsr, ADSRUpdateDeltaT);
+			m_notePool.update(m_adsr, Config::ADSRUpdateDeltaT);
 			isADSRUpdateCounter = 1;
 		}
 		else
@@ -31,7 +31,7 @@ namespace Domain::Service
 		{
 			if (!m_notePool.isActive(itNo)) continue;
 
-			m_notePool.advancePhaseByItNo(itNo, DeltaT);
+			m_notePool.advancePhaseByItNo(itNo, Config::DeltaT);
 
 			// WaveTableから音を生成する。
 			const float envLevel = m_notePool.getCurrentLevelByItNo(itNo) * m_notePool.getVelocityByItNo(itNo);

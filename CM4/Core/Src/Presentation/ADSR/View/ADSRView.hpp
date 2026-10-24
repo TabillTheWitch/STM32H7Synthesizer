@@ -1,10 +1,12 @@
 #pragma once
-#include "ADSRLayout.hpp"
-#include "ADSRUIDTO.hpp"
-#include "IDisplayDriver.hpp"
+#include "Presentation/ADSR/View/ADSRLayout.hpp"
+#include "Presentation/ADSR/DTO/ADSRUIDTO.hpp"
+#include "Application/Ports/Gateway/IDisplayDriver.hpp"
 
 namespace Presentation::ADSR::View
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// ADSRパラメータ更新画面を表示するクラス
 	// HOW:
@@ -12,7 +14,7 @@ namespace Presentation::ADSR::View
 	// プレゼンターからupdateCursorが呼び出されて画面のカーソル位置を更新する
 	// ORDER:
 	// draw処理を実行する場合は事前にディスプレイドライバーを初期化している必要がある
-	template<DisplayDriverConcept DisplayDriver>
+	template<GateWay::DisplayDriverConcept DisplayDriver>
 	class ADSRView
 	{
 	public:

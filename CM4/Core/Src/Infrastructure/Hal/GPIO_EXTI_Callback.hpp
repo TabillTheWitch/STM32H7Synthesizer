@@ -1,9 +1,9 @@
 #pragma once
 #include <stdint.h>
 #include <cstddef>
-#include "StaticQueue.hpp"
-#include "ButtonEventId.hpp"
-#include "CompositionRoot.hpp"
+#include "Core//StaticQueue.hpp"
+#include "Domain/Event/ButtonEventId.hpp"
+#include "Composition/CompositionRoot.hpp"
 
 #ifdef __cplusplus
 extern "C" {

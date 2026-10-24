@@ -1,4 +1,4 @@
-#include "NoteOnGenerator.hpp"
+#include "Domain/Midi/GeneratorImpl/NoteOnGenerator.hpp"
 
 namespace Domain::Midi::GeneratorImpl
 {

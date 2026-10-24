@@ -1,13 +1,13 @@
 #pragma once
 #include <array> 
 #include <stdint.h>
-#include "WaveTableConfig.hpp"
-#include "DSPMath.hpp"
-
-using namespace Domain::Config;
+#include "Domain/Config/WaveTableConfig.hpp"
+#include "Core/DSPMath.hpp"
 
 namespace Domain::WaveTable
 {
+	namespace Config = Domain::Config;
+
 	// PURPOSE:
 	// WaveTableを管理するクラス
 	// WAY:
@@ -20,13 +20,13 @@ namespace Domain::WaveTable
 	public:
 		using WaveGenerateCommand = float(*)(float, uint16_t);
 		WaveTable() = default;
-		WaveTable(std::array<float, WaveTableSize>& table);
+		WaveTable(std::array<float, Config::WaveTableSize>& table);
 		float get(float phase) const;
 		void generateWaveTable(float freq,WaveGenerateCommand command);
 	private:
-		std::array<float, WaveTableSize>* m_waveTable;
+		std::array<float, Config::WaveTableSize>* m_waveTable;
 		// PURPOSE:
 		// PhaseをWaveTableIndexに変換するためのスケール
-		static constexpr float PhaseToIndexScale = WaveTableSize / Core::TwoPi;
+		static constexpr float PhaseToIndexScale = Config::WaveTableSize / Core::TwoPi;
 	};
 }

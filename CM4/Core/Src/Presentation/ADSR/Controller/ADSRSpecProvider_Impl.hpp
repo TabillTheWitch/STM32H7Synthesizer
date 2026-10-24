@@ -1,18 +1,18 @@
 #pragma once
 #include <stdint.h>
-#include "CountDigit.hpp"
-#include "ViewLayout.hpp"
+#include "Core/CountDigit.hpp"
+#include "Presentation/Common/ViewLayout.hpp"
 
 namespace Presentation::ADSR::Controller
 {
-	template<ADSRStorageAccessConcept StorageAccess,
-						 MsgEventSenderConcept MsgSender,
-						 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+			 GateWay::MsgEventSenderConcept MsgSender,
+			 GateWay::DisplayDriverConcept DisplayDriver>
 	ADSRSpecProvider<StorageAccess,MsgSender,DisplayDriver>::ADSRSpecProvider(ViewController& viewController) :m_viewController(viewController){}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-							 MsgEventSenderConcept MsgSender,
-							 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRSpecProvider<StorageAccess,MsgSender,DisplayDriver>::provideSpecImpl(const Domain::ADSR::ADSRSpecDTO& dto)
 	{
 		Presentation::ADSR::DTO::ADSRUISpecDTO uispec

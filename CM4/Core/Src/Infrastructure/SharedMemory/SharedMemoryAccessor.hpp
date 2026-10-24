@@ -1,6 +1,6 @@
 #pragma once
-#include "SharedADSRParamPod.hpp"
-#include "SharedEventBuffer.hpp"
+#include "Infrastructure/Memory/SharedData/SharedADSRParamPod.hpp"
+#include "Infrastructure/Memory/SharedData/SharedEventBuffer.hpp"
 using namespace Infrastructure::Memory::SharedData;
 
 namespace Infrastructure::SharedMemory

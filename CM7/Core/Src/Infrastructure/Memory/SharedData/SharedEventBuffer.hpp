@@ -1,7 +1,7 @@
 #pragma once
-#include "MsgEventId.hpp"
+#include "Domain/Event/MsgEventId.hpp"
 #include <stdint.h>
-using namespace Domain::Event;
+
 namespace Infrastructure::Memory::SharedData
 {
 	// PURPOSE:

@@ -1,8 +1,6 @@
 #pragma once
-#include "EnvelopeStatePod.hpp"
-#include "TableIndexCache.hpp"
-
-using namespace Domain::Envelope;
+#include "Domain/Envelope/EnvelopeStatePod.hpp"
+#include "Domain/WaveTable/TableIndexCache.hpp"
 
 namespace Domain::Note
 {
@@ -20,7 +18,7 @@ namespace Domain::Note
 		float m_velocity = 1.f;
 		float m_phase = 0.f;
 		float m_freq = 0.f;
-		WaveTable::TableIndexCache m_tableIdxCache;
-		EnvelopeStatePod m_envelope;
+		Domain::WaveTable::TableIndexCache m_tableIdxCache;
+		Domain::Envelope::EnvelopeStatePod m_envelope;
 	};
 }

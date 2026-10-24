@@ -1,17 +1,15 @@
 #pragma once
 #include <algorithm>
 #include <cmath>
-#include "EnvelopeStatePod.hpp"
-#include "ADSRParamPod.hpp"
-
-using namespace Domain::ADSR;
+#include "Domain/Envelope/EnvelopeStatePod.hpp"
+#include "Domain/ADSR/ADSRParamPod.hpp"
 
 // PURPOSE:
 // エンベロープ状態遷移処理の詳細
 namespace Domain::Envelope::UpdateImpl
 {
 	__attribute__((section(".itcm"), noinline))
-    void updateAttack(EnvelopeStatePod& envelope, const ADSRParamPod& adsr, float dt)
+    void updateAttack(EnvelopeStatePod& envelope, const Domain::ADSR::ADSRParamPod& adsr, float dt)
     {
         if (adsr.m_attackTime <= 0.0f)
         {
@@ -35,7 +33,7 @@ namespace Domain::Envelope::UpdateImpl
     }
 
 	__attribute__((section(".itcm"), noinline))
-	void updateDecay(EnvelopeStatePod& envelope, const ADSRParamPod& adsr, float dt)
+	void updateDecay(EnvelopeStatePod& envelope, const Domain::ADSR::ADSRParamPod& adsr, float dt)
     {
 
         if (adsr.m_decayTime <= 0.0f)
@@ -60,7 +58,7 @@ namespace Domain::Envelope::UpdateImpl
     }
 
 	__attribute__((section(".itcm"), noinline))
-	void updateSustain(EnvelopeStatePod& envelope, const ADSRParamPod& adsr, float dt)
+	void updateSustain(EnvelopeStatePod& envelope, const Domain::ADSR::ADSRParamPod& adsr, float dt)
     {
         if (adsr.m_sustainResetTime <= 0.0f)
         {
@@ -85,10 +83,10 @@ namespace Domain::Envelope::UpdateImpl
     }
 
 	__attribute__((section(".itcm"), noinline))
-	void updateSustained(EnvelopeStatePod& , const ADSRParamPod& , float ){}
+	void updateSustained(EnvelopeStatePod& , const Domain::ADSR::ADSRParamPod& , float ){}
 
 	__attribute__((section(".itcm"), noinline))
-	void updateRelease(EnvelopeStatePod& envelope, const ADSRParamPod& adsr, float dt)
+	void updateRelease(EnvelopeStatePod& envelope, const Domain::ADSR::ADSRParamPod& adsr, float dt)
     {
         if (adsr.m_releaseTime <= 0.0f)
         {
@@ -113,5 +111,5 @@ namespace Domain::Envelope::UpdateImpl
     }
 
 	__attribute__((section(".itcm"), noinline))
-	void updateReleased(EnvelopeStatePod& , const ADSRParamPod& , float ){}
+	void updateReleased(EnvelopeStatePod& , const Domain::ADSR::ADSRParamPod& , float ){}
 }

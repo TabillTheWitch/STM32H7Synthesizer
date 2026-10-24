@@ -1,8 +1,6 @@
 #pragma once
-#include "RingBuffer.hpp"
-#include "MidiIOConfig.hpp"
-
-using namespace Application::Config;
+#include "Core/RingBuffer.hpp"
+#include "Application/Config/MidiIOConfig.hpp"
 
 namespace Application::UseCase::Midi
 {
@@ -15,10 +13,10 @@ namespace Application::UseCase::Midi
 	class InputMidiSignalUseCase
 	{
 	public:
-		explicit InputMidiSignalUseCase(Core::RingBuffer<uint8_t,MidiInputRingBufferSize>& buf) :m_ringBuf(buf) {}
+		explicit InputMidiSignalUseCase(Core::RingBuffer<uint8_t,Application::Config::MidiInputRingBufferSize>& buf) :m_ringBuf(buf) {}
 		bool execute(uint8_t signal);
 	private:
-		Core::RingBuffer<uint8_t,MidiInputRingBufferSize>& m_ringBuf;
+		Core::RingBuffer<uint8_t,Application::Config::MidiInputRingBufferSize>& m_ringBuf;
 	};
 }
 

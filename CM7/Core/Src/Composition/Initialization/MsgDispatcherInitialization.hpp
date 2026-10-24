@@ -1,16 +1,18 @@
 #pragma once
-#include "MsgEventDispatcher.hpp"
-#include "UpdateADSRUseCase.hpp"
+#include "Application/Event/MsgEventDispatcher.hpp"
+#include "Application/UseCase/UpdateParameter/UpdateADSRUseCase.hpp"
 
 namespace Composition::Initialization::MsgDispatcherInitialization
 {
-	template<ADSRStorageAccessConcept Storage>
+	namespace GateWay = Application::Ports::GateWay;
+
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	using MsgHandler =  Application::UseCase::UpdateParameter::UpdateADSRUseCase<Storage>;
 	using Dispatcher = Application::Event::MsgEventDispatcher;
 
 	// PURPOSE:
 	// 起動時にメッセージイベントのハンドラをディスパッチャに登録するための関数
-	template<ADSRStorageAccessConcept Storage>
+	template<GateWay::ADSRStorageAccessConcept Storage>
 	void init(Dispatcher &dispatcher,MsgHandler<Storage> &handler)
 	{
 		Dispatcher::Handler delegate;

@@ -1,33 +1,33 @@
-#include "ADSRLayout.hpp"
-#include "ViewLayout.hpp"
+#include "Presentation/ADSR/View/ADSRLayout.hpp"
+#include "Presentation/Common/ViewLayout.hpp"
 #include <cmath>
 #include <string.h>
 
 namespace Presentation::ADSR::Controller
 {
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+			 GateWay::MsgEventSenderConcept MsgSender,
+			 GateWay::DisplayDriverConcept DisplayDriver>
 	ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::ADSRViewController(UpdateUseCase& updateUseCase,Presenter &presenter)
 	:m_UpdateUseCase(updateUseCase),m_Presenter(presenter)
 	{
 		m_Row = 0;
 		m_Col = 0;
-		m_editmode = E_EditMode::Select;
+		m_editmode = Presentation::Common::E_EditMode::Select;
 		memset((void*)&m_spec, 0, sizeof(m_spec));
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onUpButton()
 	{
 		switch (m_editmode)
 		{
-		case E_EditMode::Select:
+		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != 0) m_Row--;
 			break;
-		case E_EditMode::Edit:
+		case Presentation::Common::E_EditMode::Edit:
 			addParameter();
 			break;
 		default:
@@ -36,17 +36,17 @@ namespace Presentation::ADSR::Controller
 		m_Presenter.presentCursor(m_Col,m_Row);
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onDownButton()
 	{
 		switch (m_editmode)
 		{
-		case E_EditMode::Select:
+		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != m_spec.parameterCount) m_Row++;
 			break;
-		case E_EditMode::Edit:
+		case Presentation::Common::E_EditMode::Edit:
 			subParameter();
 			break;
 		default:
@@ -55,18 +55,18 @@ namespace Presentation::ADSR::Controller
 		m_Presenter.presentCursor(m_Col,m_Row);
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onLeftButton()
 	{
 		switch (m_editmode)
 		{
-		case E_EditMode::Select:
+		case Presentation::Common::E_EditMode::Select:
 			// 後で画面切り替えの処理とかを記載
 			// 他画面追加時に、onButton関連のIFを持ったViewControlerの統括クラスから呼び出されるようにする。
 			break;
-		case E_EditMode::Edit:
+		case Presentation::Common::E_EditMode::Edit:
 			advanceEditDigit();
 			break;
 		default:
@@ -75,17 +75,17 @@ namespace Presentation::ADSR::Controller
 		m_Presenter.presentCursor(m_Col,m_Row);
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onRightButton()
 	{
 		switch (m_editmode)
 		{
-		case E_EditMode::Select:
+		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != 0)
 			{
-				m_editmode = E_EditMode::Edit;
+				m_editmode = Presentation::Common::E_EditMode::Edit;
 				m_Col = 1;
 			}
 			else
@@ -93,7 +93,7 @@ namespace Presentation::ADSR::Controller
 				// 画面切り替えの処理
 			}
 			break;
-		case E_EditMode::Edit:
+		case Presentation::Common::E_EditMode::Edit:
 			if(m_Col != 1) m_Col--;
 			break;
 		default:
@@ -102,20 +102,20 @@ namespace Presentation::ADSR::Controller
 		m_Presenter.presentCursor(m_Col,m_Row);
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::setSpec(const DTO::ADSRUISpecDTO spec)
 	{
 		m_spec = spec;
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::addParameter()
 	{
-		float addData = std::pow(10,m_Col) / (ViewLayout::kPercentScale * 10);
+		float addData = std::pow(10,m_Col) / (Presentation::Common::ViewLayout::kPercentScale * 10);
 		switch (m_Row)
 		{
 		case Presentation::ADSR::View::ADSRLayout::attackRowNo:
@@ -138,12 +138,12 @@ namespace Presentation::ADSR::Controller
 		}
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::subParameter()
 	{
-		float subData = 0 - (std::pow(10,m_Col) / (ViewLayout::kPercentScale * 10));
+		float subData = 0 - (std::pow(10,m_Col) / (Presentation::Common::ViewLayout::kPercentScale * 10));
 		switch (m_Row)
 		{
 		case Presentation::ADSR::View::ADSRLayout::attackRowNo:
@@ -166,9 +166,9 @@ namespace Presentation::ADSR::Controller
 		}
 	}
 
-	template<ADSRStorageAccessConcept StorageAccess,
-					 MsgEventSenderConcept MsgSender,
-					 DisplayDriverConcept DisplayDriver>
+	template<GateWay::ADSRStorageAccessConcept StorageAccess,
+				 GateWay::MsgEventSenderConcept MsgSender,
+				 GateWay::DisplayDriverConcept DisplayDriver>
 	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::advanceEditDigit()
 	{
 		auto changeDigit = [&](uint8_t maxDigit)
@@ -180,7 +180,7 @@ namespace Presentation::ADSR::Controller
 			else
 			{
 				m_Col = 0;
-				m_editmode = E_EditMode::Select;
+				m_editmode = Presentation::Common::E_EditMode::Select;
 			}
 		};
 

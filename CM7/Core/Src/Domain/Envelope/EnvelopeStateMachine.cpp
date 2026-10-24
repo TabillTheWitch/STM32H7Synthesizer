@@ -1,9 +1,10 @@
-#include "EnvelopeStateMachine.hpp"
-#include "EnvelopeUpdate.hpp"
-using namespace Domain::Envelope::UpdateImpl;
+#include "Domain/Envelope/EnvelopeStateMachine.hpp"
+#include "Domain/Envelope/UpdateImpl/EnvelopeUpdate.hpp"
 
 namespace Domain::Envelope
 {
+	namespace UpdateImpl = Domain::Envelope::UpdateImpl;
+
 	__attribute__((section(".itcm"), noinline))
 	EnvelopeStateMachine::EnvelopeStateMachine(){};
 
@@ -27,16 +28,17 @@ namespace Domain::Envelope
 	}
 
 	__attribute__((section(".itcm"), noinline))
-	void EnvelopeStateMachine::update(EnvelopeStatePod& envelope,const ADSRParamPod& adsr, float dt)
+	void EnvelopeStateMachine::update(EnvelopeStatePod& envelope,const Domain::ADSR::ADSRParamPod& adsr, float dt)
 	{
+
 		switch (envelope.m_state)
 		{
-		case E_EnvelopeState::Attack:    updateAttack(envelope, adsr, dt); break;
-		case E_EnvelopeState::Decay:     updateDecay(envelope, adsr, dt); break;
-		case E_EnvelopeState::Sustain:   updateSustain(envelope, adsr, dt); break;
-		case E_EnvelopeState::Sustained: updateSustained(envelope, adsr, dt); break;
-		case E_EnvelopeState::Release:   updateRelease(envelope, adsr, dt); break;
-		case E_EnvelopeState::Released:  updateReleased(envelope, adsr, dt); break;
+		case E_EnvelopeState::Attack:    UpdateImpl::updateAttack(envelope, adsr, dt); break;
+		case E_EnvelopeState::Decay:     UpdateImpl::updateDecay(envelope, adsr, dt); break;
+		case E_EnvelopeState::Sustain:   UpdateImpl::updateSustain(envelope, adsr, dt); break;
+		case E_EnvelopeState::Sustained: UpdateImpl::updateSustained(envelope, adsr, dt); break;
+		case E_EnvelopeState::Release:   UpdateImpl::updateRelease(envelope, adsr, dt); break;
+		case E_EnvelopeState::Released:  UpdateImpl::updateReleased(envelope, adsr, dt); break;
 		}
 	}
 

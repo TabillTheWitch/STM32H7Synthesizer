@@ -1,19 +1,21 @@
 #pragma once
 #include <stdint.h>
 #include <variant>
-#include "IGenerator.hpp"
-#include "MidiEventTypes.hpp"
-#include "NoteOnGenerator.hpp"
-#include "NoteOffGenerator.hpp"
-
-// PURPOSE:
-// Midiイベントジェネレータの共通インターフェース契約
-template <typename... Ts>
-requires(MidiEventGeneratorConcept<Ts> &&...)
-using GeneratorVariant = std::variant<Ts...>;
+#include "Domain/Midi/GeneratorImpl/IGenerator.hpp"
+#include "Domain/Midi/MidiEventTypes.hpp"
+#include "Domain/Midi/GeneratorImpl/NoteOnGenerator.hpp"
+#include "Domain/Midi/GeneratorImpl/NoteOffGenerator.hpp"
 
 namespace Domain::Midi
 {
+	namespace Generator = Domain::Midi::GeneratorImpl;
+
+	// PURPOSE:
+	// Midiイベントジェネレータの共通インターフェース契約
+	template <typename... Ts>
+	requires(Generator::MidiEventGeneratorConcept<Ts> &&...)
+	using GeneratorVariant = std::variant<Ts...>;
+
 	// PURPOSE:
 	// Midi信号からMidiイベントを生成するクラス
 	// WAY:

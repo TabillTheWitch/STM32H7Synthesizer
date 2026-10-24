@@ -1,12 +1,14 @@
 #pragma once
-#include "ssd1306.h"
-#include "ssd1306_fonts.h"
-#include "Span2D.hpp"
 #include <array>
-#include "IDisplayDriver.hpp"
+#include "Infrastructure/SSD1306Driver/ssd1306.h"
+#include "Infrastructure/SSD1306Driver/ssd1306_fonts.h"
+#include "Core/Span2D.hpp"
+#include "Application/Ports/Gateway/IDisplayDriver.hpp"
 
 namespace Infrastructure::SSD1306Driver
 {
+	namespace GateWay = Application::Ports::GateWay;
+
 	// PURPOSE:
 	// SSD1306の描画処理クラス
 	// CONSTRAINT:
@@ -14,7 +16,7 @@ namespace Infrastructure::SSD1306Driver
 	// 描画処理が重い場合にsystem_tickを更新する割り込みが禁止されてしまい内部時間が狂う
 	// 内部時間が狂った結果osDelayを実行すると元の処理に戻らないバグが発生する
 	// 将来的にはI2CをDMA化する対応をとる
-	class SSD1306DisplayDriver :public IDisplayDriver<SSD1306DisplayDriver>
+	class SSD1306DisplayDriver :public GateWay::IDisplayDriver<SSD1306DisplayDriver>
 	{
 	public:
 		static constexpr size_t Rows = 64;

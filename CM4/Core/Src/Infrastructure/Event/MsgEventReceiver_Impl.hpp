@@ -11,7 +11,7 @@ namespace Infrastructure::Event
 		{
 			Domain::Event::MsgEventId eventid{};
 			if(!m_SharedMsgBufferStorage.load(eventid)) return false;
-			m_dispatcher.dispatch(eventid);
+			m_MsgDispatcher.dispatch(eventid);
 		}
 		return true;
 	}

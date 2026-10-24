@@ -1,6 +1,6 @@
 #pragma once
-#include "ADSRParamDTO.hpp"
-#include "CompositionRoot.hpp"
+#include "Domain/ADSR/ADSRParamDTO.hpp"
+#include "Composition/CompositionRoot.hpp"
 
 namespace Composition::Initialization::ADSRParamInitialization
 {

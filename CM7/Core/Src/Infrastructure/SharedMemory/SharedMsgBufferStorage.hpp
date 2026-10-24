@@ -1,5 +1,5 @@
 #pragma once
-#include "MsgEventId.hpp"
+#include "Domain/Event/MsgEventId.hpp"
 #include "SharedMemoryAccessor.hpp"
 
 namespace Infrastructure::SharedMemory
@@ -19,8 +19,8 @@ namespace Infrastructure::SharedMemory
 	public:
 		SharedMsgBufferStorage(SharedMemoryAccessor& accessor);
 		bool sharedMemoryInitialization();
-		bool load(MsgEventId& eventid);
-		bool store(const MsgEventId& eventid);
+		bool load(Domain::Event::MsgEventId& eventid);
+		bool store(const Domain::Event::MsgEventId& eventid);
 		uint32_t getCounter();
 
 	private:
