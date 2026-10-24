@@ -11,7 +11,7 @@ namespace Infrastructure::I2S
 		m_BufferAccessor.bufferClean();
 		HAL_I2S_Transmit_DMA(m_hsai,
 							 reinterpret_cast<uint16_t*>(m_BufferAccessor.buffer().data()),
-							 I2SBufferSize);
+							 Infrastructure::Config::I2SBufferSize);
 	}
 
 	inline void I2SDmaBufferStorage::stop()

@@ -2,7 +2,7 @@
 namespace Application::UseCase::UpdateParameter::ADSR
 {
 
-	template<OutPortSpecProviderConcept<Domain::ADSR::ADSRSpecDTO> SpecProvider>
+	template<OutPort::OutPortSpecProviderConcept<Domain::ADSR::ADSRSpecDTO> SpecProvider>
 	void UpdateADSRSpecUseCase<SpecProvider>::execute()
 	{
 		Domain::ADSR::ADSRSpecDTO spec

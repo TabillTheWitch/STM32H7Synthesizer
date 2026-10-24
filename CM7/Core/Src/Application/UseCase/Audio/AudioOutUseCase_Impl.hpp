@@ -1,11 +1,11 @@
 
 namespace Application::UseCase::Audio
 {
-	template<AudioBufferAccessConcept AudioBufferAccess>
-	inline AudioOutUseCase<AudioBufferAccess>::AudioOutUseCase(Service::WaveOutputService& service,AudioBufferAccess& access)
+	template<GateWay::AudioBufferAccessConcept AudioBufferAccess>
+	inline AudioOutUseCase<AudioBufferAccess>::AudioOutUseCase(Domain::Service::WaveOutputService& service,AudioBufferAccess& access)
 		:m_WaveOutputService(service),m_AudioBufferAccess(access){}
 
-	template<AudioBufferAccessConcept AudioBufferAccess>
+	template<GateWay::AudioBufferAccessConcept AudioBufferAccess>
 	inline void AudioOutUseCase<AudioBufferAccess>::execute()
 	{
 		std::span<int16_t> frame = m_AudioBufferAccess.acquireWritableFrame();

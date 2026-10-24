@@ -2,16 +2,16 @@
 
 namespace Domain::Pool
 {
-	NoteStatePool::NoteStatePool(std::span<bool, Config::MAX_POLY> noteIsActive,std::span<NoteStatePod, Config::MAX_POLY> notepod)
+	NoteStatePool::NoteStatePool(std::span<bool, Config::MAX_POLY> noteIsActive,std::span<Note::NoteStatePod, Config::MAX_POLY> notepod)
 	{
 		for(std::size_t i = 0; i < Config::MAX_POLY; i++)
 		{
 			noteIsActive[i] = false;
-			m_slots[i] = Slot{&noteIsActive[i],NoteState(notepod[i])};
+			m_slots[i] = Slot{&noteIsActive[i],Note::NoteState(notepod[i])};
 		}
 	}
 
-	void NoteStatePool::createNoteState(NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx)
+	void NoteStatePool::createNoteState(Midi::NoteOnEventPod noteon,WaveTable::TableIndexCache tableIdx)
 	{
 		for (Slot& slot : m_slots)
 		{
@@ -25,7 +25,7 @@ namespace Domain::Pool
 	}
 
 	__attribute__((section(".itcm"), noinline))
-	void NoteStatePool::update(const ADSRParamPod& adsr, float dt)
+	void NoteStatePool::update(const ADSR::ADSRParamPod& adsr, float dt)
 	{
 		for (Slot& slot : m_slots)
 		{
@@ -39,7 +39,7 @@ namespace Domain::Pool
 	}
 
 	__attribute__((section(".itcm"), noinline))
-	void NoteStatePool::noteoff(NoteOffEventPod noteoff)
+	void NoteStatePool::noteoff(Midi::NoteOffEventPod noteoff)
 	{
 		for (Slot& slot : m_slots)
 		{

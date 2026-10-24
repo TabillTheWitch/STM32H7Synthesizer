@@ -11,8 +11,6 @@
 // ボタンイベントIDのキューセットのみを実行
 extern "C" void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-	using namespace Presentation;
-	using namespace Infrastructure;
 	Infrastructure::Input::Button::ButtonDebouncer& buttonDebouncer = Composition::GetButtonDebouncer();
 
 	if (buttonDebouncer.isDebounced()) return;

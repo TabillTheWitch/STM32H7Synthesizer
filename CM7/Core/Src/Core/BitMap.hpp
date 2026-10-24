@@ -5,7 +5,6 @@
 #include <array>
 #include <cstring>
 
-using namespace infrastructure::Common;
 namespace Core
 {
 	// PURPOSE:

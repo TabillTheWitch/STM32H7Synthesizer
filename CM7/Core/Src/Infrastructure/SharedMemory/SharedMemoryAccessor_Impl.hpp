@@ -2,12 +2,12 @@
 
 namespace Infrastructure::SharedMemory
 {
-	inline volatile SharedADSRParamPod* SharedMemoryAccessor::adsr()
+	inline volatile SharedData::SharedADSRParamPod* SharedMemoryAccessor::adsr()
 	{
 		return m_AdsrShared;
 	}
 
-	inline volatile SharedEventBuffer* SharedMemoryAccessor::msgbuf()
+	inline volatile SharedData::SharedEventBuffer* SharedMemoryAccessor::msgbuf()
 	{
 		return m_MsgBufShared;
 	}

@@ -2,11 +2,11 @@
 namespace Infrastructure::SharedMemory
 {
 
-	inline bool SharedADSRStorage::loadImpl(ADSRParam& param)
+	inline bool SharedADSRStorage::loadImpl(Domain::ADSR::ADSRParam& param)
 	{
 		const auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
-		param = ADSRParam{
+		param = Domain::ADSR::ADSRParam{
 				pod->attackTime,
 				pod->decayTime,
 				pod->sustainLevel,
@@ -23,7 +23,7 @@ namespace Infrastructure::SharedMemory
 		return true;
 	}
 
-	inline bool SharedADSRStorage::loadFieldImpl(Tags::ADSRAttack,float& data)
+	inline bool SharedADSRStorage::loadFieldImpl(GateWay::Tags::ADSRAttack,float& data)
 	{
 		auto* pod = m_Accessor.adsr();
 				if (!pod) return false;
@@ -31,7 +31,7 @@ namespace Infrastructure::SharedMemory
 				return true;
 	}
 
-	inline bool SharedADSRStorage::loadFieldImpl(Tags::ADSRDecay,float& data)
+	inline bool SharedADSRStorage::loadFieldImpl(GateWay::Tags::ADSRDecay,float& data)
 	{
 		auto* pod = m_Accessor.adsr();
 				if (!pod) return false;
@@ -39,7 +39,7 @@ namespace Infrastructure::SharedMemory
 				return true;
 	}
 
-	inline bool SharedADSRStorage::loadFieldImpl(Tags::ADSRSustain,float& data)
+	inline bool SharedADSRStorage::loadFieldImpl(GateWay::Tags::ADSRSustain,float& data)
 	{
 		auto* pod = m_Accessor.adsr();
 				if (!pod) return false;
@@ -47,7 +47,7 @@ namespace Infrastructure::SharedMemory
 				return true;
 	}
 
-	inline bool SharedADSRStorage::loadFieldImpl(Tags::ADSRSustainReset,float& data)
+	inline bool SharedADSRStorage::loadFieldImpl(GateWay::Tags::ADSRSustainReset,float& data)
 	{
 		auto* pod = m_Accessor.adsr();
 				if (!pod) return false;
@@ -55,7 +55,7 @@ namespace Infrastructure::SharedMemory
 				return true;
 	}
 
-	inline bool SharedADSRStorage::loadFieldImpl(Tags::ADSRRelease,float& data)
+	inline bool SharedADSRStorage::loadFieldImpl(GateWay::Tags::ADSRRelease,float& data)
 	{
 		auto* pod = m_Accessor.adsr();
 				if (!pod) return false;
@@ -63,7 +63,7 @@ namespace Infrastructure::SharedMemory
 				return true;
 	}
 
-	inline bool SharedADSRStorage::storeImpl(const ADSRParam& param)
+	inline bool SharedADSRStorage::storeImpl(const Domain::ADSR::ADSRParam& param)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
@@ -74,7 +74,7 @@ namespace Infrastructure::SharedMemory
 		pod->releaseTime = param.release();
 		return true;
 	}
-	inline bool SharedADSRStorage::updateFieldImpl(Tags::ADSRAttack,const float data)
+	inline bool SharedADSRStorage::updateFieldImpl(GateWay::Tags::ADSRAttack,const float data)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
@@ -82,7 +82,7 @@ namespace Infrastructure::SharedMemory
 		return true;
 	}
 
-	inline bool SharedADSRStorage::updateFieldImpl(Tags::ADSRDecay,const float data)
+	inline bool SharedADSRStorage::updateFieldImpl(GateWay::Tags::ADSRDecay,const float data)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
@@ -90,7 +90,7 @@ namespace Infrastructure::SharedMemory
 		return true;
 	}
 
-	inline bool SharedADSRStorage::updateFieldImpl(Tags::ADSRSustain,const float data)
+	inline bool SharedADSRStorage::updateFieldImpl(GateWay::Tags::ADSRSustain,const float data)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
@@ -98,7 +98,7 @@ namespace Infrastructure::SharedMemory
 		return true;
 	}
 
-	inline bool SharedADSRStorage::updateFieldImpl(Tags::ADSRSustainReset,const float data)
+	inline bool SharedADSRStorage::updateFieldImpl(GateWay::Tags::ADSRSustainReset,const float data)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
@@ -106,7 +106,7 @@ namespace Infrastructure::SharedMemory
 		return true;
 	}
 
-	inline bool SharedADSRStorage::updateFieldImpl(Tags::ADSRRelease,const float data)
+	inline bool SharedADSRStorage::updateFieldImpl(GateWay::Tags::ADSRRelease,const float data)
 	{
 		auto* pod = m_Accessor.adsr();
 		if (!pod) return false;
