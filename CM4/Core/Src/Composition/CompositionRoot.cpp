@@ -13,7 +13,8 @@
 #include "Composition/Initialization/ButtonDispatcherInitialization.hpp"
 #include "Infrastructure/Event/ButtonEventMonitor.hpp"
 #include "Application/Event/MsgEventDispatcher.hpp"
-#include "Presentation/ADSR/Controller/ADSRSpecProvider.hpp"
+#include "Presentation/ControllerManager/Provider/ADSR/ADSRSpecProvider.hpp"
+#include "Presentation/ControllerManager/ViewControllerManager.hpp"
 #include "Composition/Initialization/ADSRParamInitialization.hpp"
 #include "Composition/Initialization/MX_Initialization.hpp"
 
@@ -41,6 +42,7 @@ namespace Composition
 	static ADSRSpecProvider_t adsrSpecPresenter(adsrViewController);
 	static UpdateADSRSpecUseCase_t updateADSRSpecUseCase(adsrSpecPresenter);
 
+	static ViewControllerManager_t viewControllerManager(adsrViewController);
 
 	ADSRView_t& GetADSRView() {return adsrView;}
 	ADSRViewController_t& GetADSRViewController() {return adsrViewController;}
@@ -70,7 +72,7 @@ namespace Composition
 		displayDriver.init();
 		sharedADSRStorage.sharedMemoryInitialization();
 		sharedMsgBufStorage.sharedMemoryInitialization();
-		Composition::Initialization::ButtonDispatcherInitialization::init(buttonEventDispatcher, adsrViewController);
+		Composition::Initialization::ButtonDispatcherInitialization::init(buttonEventDispatcher, viewControllerManager);
 		Composition::Initialization::ADSRParamInitialization::init(updateADSRSpecUseCase,updateADSRUseCase);
 	}
 }

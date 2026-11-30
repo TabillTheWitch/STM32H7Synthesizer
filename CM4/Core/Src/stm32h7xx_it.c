@@ -82,7 +82,6 @@ void NMI_Handler(void)
 /**
   * @brief This function handles Hard fault interrupt.
   */
-
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
@@ -94,35 +93,6 @@ void HardFault_Handler(void)
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }
-
-/*
-void HardFault_Handler(void)
-{
-    __asm volatile
-    (
-        "TST lr, #4        \n"   // MSP か PSP か判定
-        "ITE EQ            \n"
-        "MRSEQ r0, MSP     \n"   // r0 = MSP
-        "MRSNE r0, PSP     \n"   // r0 = PSP
-        "B hardfault_handler_c \n"
-    );
-}
-
-void hardfault_handler_c(uint32_t *stack)
-{
-    volatile uint32_t r0  = stack[0];
-    volatile uint32_t r1  = stack[1];
-    volatile uint32_t r2  = stack[2];
-    volatile uint32_t r3  = stack[3];
-    volatile uint32_t r12 = stack[4];
-    volatile uint32_t lr  = stack[5];
-    volatile uint32_t pc  = stack[6];
-    volatile uint32_t psr = stack[7];
-
-    // ここにブレークポイント
-    while(1);
-}
-*/
 
 /**
   * @brief This function handles Memory management fault.

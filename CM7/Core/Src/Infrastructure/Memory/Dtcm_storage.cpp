@@ -14,4 +14,7 @@ namespace Infrastructure::Memory
 	__attribute__((section(".dtcm_data")))
 	Domain::ADSR::ADSRParamPod dtcm_ADSRParamPod;
 
+	__attribute__((section(".dtcm_data")))
+	std::array<uint8_t, Infrastructure::Config::UsbMidiBufSize> dtcm_usbMidiRx;
+
 }

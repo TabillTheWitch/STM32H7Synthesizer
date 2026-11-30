@@ -6,7 +6,8 @@
 #include "Infrastructure/SharedMemory/SharedMemoryAccessor.hpp"
 #include "Infrastructure/SharedMemory/SharedADSRStorage.hpp"
 #include "Presentation/ADSR/Presenter/ADSRPresenter.hpp"
-#include "Presentation/ADSR/Controller/ADSRSpecProvider.hpp"
+#include "Presentation/ControllerManager/Provider/ADSR/ADSRSpecProvider.hpp"
+#include "Presentation/ControllerManager/ViewControllerManager.hpp"
 #include "Application/UseCase/UpdateParameter/ADSR/UpdateADSRUseCase.hpp"
 #include "Application/UseCase/UpdateParameter/ADSR/UpdateADSRSpecUseCase.hpp"
 #include "Presentation/ADSR/Controller/ADSRViewController.hpp"
@@ -15,7 +16,6 @@
 #include "Infrastructure/Event/ButtonEventMonitor.hpp"
 #include "Infrastructure/Event/MsgEventSender.hpp"
 #include "Infrastructure/Input/Button/ButtonDebouncer.hpp"
-
 
 
 /**
@@ -46,8 +46,12 @@ namespace Composition
 			MsgEventSender_t,
 			Infrastructure::SSD1306Driver::SSD1306DisplayDriver>;
 
+	using ViewControllerManager_t =
+			Presentation::ControllerManager::ViewControllerManager<
+			ADSRViewController_t>;
+
 	using ADSRSpecProvider_t  =
-			Presentation::ADSR::Controller::ADSRSpecProvider<
+			Presentation::ControllerManager::Provider::ADSR::ADSRSpecProvider<
 			Infrastructure::SharedMemory::SharedADSRStorage,
 			MsgEventSender_t,
 			Infrastructure::SSD1306Driver::SSD1306DisplayDriver>;

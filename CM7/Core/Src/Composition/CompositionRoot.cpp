@@ -1,4 +1,5 @@
 #include "stm32h7xx_hal.h"
+#include "usb_host.h"
 #include "Composition/CompositionRoot.hpp"
 #include "Infrastructure/Memory/AxiSram_storage.hpp"
 #include "Infrastructure/Memory/Dtcm_storage.hpp"
@@ -24,7 +25,9 @@
 #include "Infrastructure/Event/MsgEventReceiver.hpp"
 #include "Application/UseCase/UpdateParameter/UpdateADSRUseCase.hpp"
 #include "Composition/Initialization/MsgDispatcherInitialization.hpp"
-
+#include "Infrastructure/Midi/Uart/UartMidiReader.hpp"
+#include "Infrastructure/Midi/Usb/UsbMidiReader.hpp"
+#include "Infrastructure/Midi/MidiReaderManager.hpp"
 
 namespace Composition
 {
@@ -40,6 +43,10 @@ namespace Composition
 	Infrastructure::I2S::I2SBufferMemoryAccessor g_I2SBufAccessor(Infrastructure::Memory::I2S_Buffer);
 	Infrastructure::I2S::I2SDmaBufferStorage g_I2SDmaBuf(&hi2s1,g_I2SBufAccessor);
 
+	Infrastructure::Midi::Uart::UartMidiReader g_UartMidiReader(g_MidiSignalRingBuffer);
+	Infrastructure::Midi::Usb::UsbMidiReader g_UsbMidiReader(Infrastructure::Memory::dtcm_usbMidiRx);
+	Infrastructure::Midi::MidiReaderManager g_MidiReaderManager(g_UartMidiReader,g_UsbMidiReader);
+
 	// Domain
 	Domain::Pool::NoteStatePool g_NoteStatePool(Infrastructure::Memory::dtcm_blNoteActive,Infrastructure::Memory::dtcm_NoteStatePods);
 	Domain::Midi::MidiEventGenerator g_MidiEentGenerator;
@@ -50,7 +57,8 @@ namespace Composition
 	// Application
 	Application::UseCase::Midi::InputMidiSignalUseCase g_InputMidiSignalUseCase(g_MidiSignalRingBuffer);
 	Application::UseCase::Midi::MidiEventDispatchUseCase g_MidiEventDispatchUseCase(g_NoteStatePool,g_BandLimitedWaveTables);
-	Application::UseCase::Midi::MidiEventGeneratUseCase g_MidiEventGeneratUseCase(g_MidiSignalRingBuffer,g_MidiEentGenerator,g_MidiEventDispatchUseCase);
+	Application::UseCase::Midi::MidiEventGeneratUseCase<Infrastructure::Midi::MidiReaderManager>
+		g_MidiEventGeneratUseCase(g_MidiReaderManager,g_MidiEentGenerator,g_MidiEventDispatchUseCase);
 
 	using I2SStorage = Infrastructure::I2S::I2SDmaBufferStorage;
 	Application::UseCase::Audio::AudioOutUseCase<I2SStorage> g_AudioOutUseCase(g_WaveOutputService,g_I2SDmaBuf);
@@ -73,6 +81,7 @@ namespace Composition
 		Initialization::MX_Initialization::MX_DMA_Init();
 		Initialization::MX_Initialization::MX_I2S_Init(hi2s1);
 		Initialization::MX_Initialization::MX_USART3_UART_Init(huart3);
+		MX_USB_HOST_Init();
 		Initialization::MsgDispatcherInitialization::init(msgEventDispatcher, updateADSRUseCase);
 	}
 
@@ -88,7 +97,7 @@ namespace Composition
 
 	void WaveTableInitialization()
 	{
-		g_BandLimitedWaveTables.generateWaveTable(Domain::WaveTable::createSinWave);
+		g_BandLimitedWaveTables.generateWaveTable(Domain::WaveTable::createWaveSin);
 	}
 
 	// PURPOSE:
@@ -118,7 +127,7 @@ namespace Composition
 	Infrastructure::I2S::I2SDmaBufferStorage& GetAudioOutBuffer(){return g_I2SDmaBuf;}
 	Application::UseCase::Audio::AudioOutUseCase<I2SStorage>& GetAudioOutUseCase(){return g_AudioOutUseCase;}
 	Application::UseCase::Midi::InputMidiSignalUseCase& GetInputMidiSignalUseCase(){return g_InputMidiSignalUseCase;}
-	Application::UseCase::Midi::MidiEventGeneratUseCase& GetMidiEventGeneratUseCase(){return g_MidiEventGeneratUseCase;}
+	Application::UseCase::Midi::MidiEventGeneratUseCase<MidiReaderManager>& GetMidiEventGeneratUseCase(){return g_MidiEventGeneratUseCase;}
 	uint8_t* GetUARTRxByte(){return &Infrastructure::Memory::UART_RxByte;}
 
 }

@@ -4,6 +4,7 @@
 #include "Domain/Config/WaveTableConfig.hpp"
 #include "Domain/ADSR/ADSRParamPod.hpp"
 #include <array>
+#include "Infrastructure/Config/MidiIOConfig.hpp"
 
 namespace Infrastructure::Memory
 {
@@ -14,4 +15,6 @@ namespace Infrastructure::Memory
 	extern std::array<waveTablePod, Domain::Config::BandLmitedTableSize> dtcm_waveTablePods;
 
 	extern Domain::ADSR::ADSRParamPod dtcm_ADSRParamPod;
+
+	extern std::array<uint8_t, Infrastructure::Config::UsbMidiBufSize> dtcm_usbMidiRx;
 }

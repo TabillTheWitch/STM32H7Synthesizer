@@ -20,12 +20,15 @@ namespace Presentation::ADSR::Controller
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 				 GateWay::MsgEventSenderConcept MsgSender,
 				 GateWay::DisplayDriverConcept DisplayDriver>
-	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onUpButton()
+	Common::E_ControllerResult ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onUpButtonImpl()
 	{
 		switch (m_editmode)
 		{
+		case Presentation::Common::E_EditMode::Idle:
+			break;
 		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != 0) m_Row--;
+			if(m_Row == 0) m_editmode = Presentation::Common::E_EditMode::Idle;
 			break;
 		case Presentation::Common::E_EditMode::Edit:
 			addParameter();
@@ -34,15 +37,21 @@ namespace Presentation::ADSR::Controller
 			break;
 		}
 		m_Presenter.presentCursor(m_Col,m_Row);
+
+		return Common::E_ControllerResult::None;
 	}
 
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 				 GateWay::MsgEventSenderConcept MsgSender,
 				 GateWay::DisplayDriverConcept DisplayDriver>
-	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onDownButton()
+	Common::E_ControllerResult ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onDownButtonImpl()
 	{
 		switch (m_editmode)
 		{
+		case Presentation::Common::E_EditMode::Idle:
+			m_editmode = Presentation::Common::E_EditMode::Select;
+			m_Row++;
+			break;
 		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != m_spec.parameterCount) m_Row++;
 			break;
@@ -53,18 +62,20 @@ namespace Presentation::ADSR::Controller
 			break;
 		}
 		m_Presenter.presentCursor(m_Col,m_Row);
+
+		return Common::E_ControllerResult::None;
 	}
 
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 				 GateWay::MsgEventSenderConcept MsgSender,
 				 GateWay::DisplayDriverConcept DisplayDriver>
-	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onLeftButton()
+	Common::E_ControllerResult ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onLeftButtonImpl()
 	{
 		switch (m_editmode)
 		{
+		case Presentation::Common::E_EditMode::Idle:
+			return Common::E_ControllerResult::NextScreen;
 		case Presentation::Common::E_EditMode::Select:
-			// 後で画面切り替えの処理とかを記載
-			// 他画面追加時に、onButton関連のIFを持ったViewControlerの統括クラスから呼び出されるようにする。
 			break;
 		case Presentation::Common::E_EditMode::Edit:
 			advanceEditDigit();
@@ -73,24 +84,24 @@ namespace Presentation::ADSR::Controller
 			break;
 		}
 		m_Presenter.presentCursor(m_Col,m_Row);
+
+		return Common::E_ControllerResult::None;
 	}
 
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 				 GateWay::MsgEventSenderConcept MsgSender,
 				 GateWay::DisplayDriverConcept DisplayDriver>
-	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onRightButton()
+	Common::E_ControllerResult ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::onRightButtonImpl()
 	{
 		switch (m_editmode)
 		{
+		case Presentation::Common::E_EditMode::Idle:
+			return Common::E_ControllerResult::NextScreen;
 		case Presentation::Common::E_EditMode::Select:
 			if(m_Row != 0)
 			{
 				m_editmode = Presentation::Common::E_EditMode::Edit;
 				m_Col = 1;
-			}
-			else
-			{
-				// 画面切り替えの処理
 			}
 			break;
 		case Presentation::Common::E_EditMode::Edit:
@@ -100,12 +111,14 @@ namespace Presentation::ADSR::Controller
 			break;
 		}
 		m_Presenter.presentCursor(m_Col,m_Row);
+
+		return Common::E_ControllerResult::None;
 	}
 
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 				 GateWay::MsgEventSenderConcept MsgSender,
 				 GateWay::DisplayDriverConcept DisplayDriver>
-	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::setSpec(const DTO::ADSRUISpecDTO spec)
+	void ADSRViewController<StorageAccess,MsgSender,DisplayDriver>::updateSpecImpl(const DTO::ADSRUISpecDTO spec)
 	{
 		m_spec = spec;
 	}

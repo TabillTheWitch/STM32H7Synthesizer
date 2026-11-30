@@ -4,12 +4,15 @@
 #include "Presentation/ADSR/Presenter/ADSRPresenter.hpp"
 #include "Presentation/ADSR/DTO/ADSRUISpecDTO.hpp"
 #include "Presentation/Common/E_EditMode.hpp"
+#include "Presentation/Common/E_ControllerResult.hpp"
 #include "Application/UseCase/UpdateParameter/ADSR/UpdateADSRUseCase.hpp"
+#include "Presentation/Concept/IViewController.hpp"
 
 namespace Presentation::ADSR::Controller
 {
 	namespace GateWay = Application::Ports::GateWay;
 	namespace ADSRTag = Application::UseCase::UpdateParameter::ADSR;
+	namespace Common  = Presentation::Common;
 
 	// PURPOSE:
 	// ボタン押下後にADSR画面更新とADSRパラメータ更新の実行を制御するクラス
@@ -22,18 +25,18 @@ namespace Presentation::ADSR::Controller
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 			 GateWay::MsgEventSenderConcept MsgSender,
 			 GateWay::DisplayDriverConcept DisplayDriver>
-	class ADSRViewController
+	class ADSRViewController :public Concept::IViewController<ADSRViewController<StorageAccess,MsgSender,DisplayDriver>,DTO::ADSRUISpecDTO>
 	{
 		using Presenter = Presentation::ADSR::Presenter::ADSRPresenter<DisplayDriver>;
 		using UpdateUseCase = Application::UseCase::UpdateParameter::ADSR::UpdateADSRUseCase<StorageAccess,Presenter,MsgSender>;
 
 	public:
 		ADSRViewController(UpdateUseCase& updateUseCase,Presenter &presenter);
-		void onUpButton();
-	    void onDownButton();
-	    void onLeftButton();
-	    void onRightButton();
-		void setSpec(const DTO::ADSRUISpecDTO spec);
+		Common::E_ControllerResult onUpButtonImpl();
+		Common::E_ControllerResult onDownButtonImpl();
+		Common::E_ControllerResult onLeftButtonImpl();
+		Common::E_ControllerResult onRightButtonImpl();
+		void updateSpecImpl(const DTO::ADSRUISpecDTO spec);
 	private:
 
 		UpdateUseCase& m_UpdateUseCase;
@@ -41,7 +44,7 @@ namespace Presentation::ADSR::Controller
 
 		uint8_t m_Row;
 		uint8_t m_Col;
-		Presentation::Common::E_EditMode m_editmode;
+		Common::E_EditMode m_editmode;
 		DTO::ADSRUISpecDTO m_spec;
 
 		void addParameter();

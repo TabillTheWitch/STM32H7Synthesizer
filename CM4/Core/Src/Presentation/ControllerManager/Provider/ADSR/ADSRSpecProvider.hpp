@@ -5,10 +5,11 @@
 #include "Domain/ADSR/ADSRSpecDTO.hpp"
 #include "Presentation/ADSR/Controller/ADSRViewController.hpp"
 
-namespace Presentation::ADSR::Controller
+namespace Presentation::ControllerManager::Provider::ADSR
 {
-	namespace GateWay = Application::Ports::GateWay;
-	namespace OutPort = Application::Ports::OutPort;
+	namespace GateWay 		= Application::Ports::GateWay;
+	namespace OutPort 		= Application::Ports::OutPort;
+	namespace Controller 	= Presentation::ADSR::Controller;
 
 	// PURPOSE:
 	// ADSRパラメータのスペック情報をコントローラーへ渡すクラス

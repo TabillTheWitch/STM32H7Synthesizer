@@ -3,7 +3,7 @@
 #include "Core/CountDigit.hpp"
 #include "Presentation/Common/ViewLayout.hpp"
 
-namespace Presentation::ADSR::Controller
+namespace Presentation::ControllerManager::Provider::ADSR
 {
 	template<GateWay::ADSRStorageAccessConcept StorageAccess,
 			 GateWay::MsgEventSenderConcept MsgSender,
@@ -24,6 +24,6 @@ namespace Presentation::ADSR::Controller
 			static_cast<uint8_t>(Core::CountDigit(static_cast<int>(dto.releaseTimeMax * Presentation::Common::ViewLayout::kPercentScale))),
 			5
 		};
-		m_viewController.setSpec(uispec);
+		m_viewController.updateSpec(uispec);
 	}
 }
